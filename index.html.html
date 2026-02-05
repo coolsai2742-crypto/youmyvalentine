@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Tamanna 💖</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',cursive}
+
+body{
+  height:100vh;
+  background:
+    linear-gradient(rgba(255,180,190,.7),rgba(255,180,190,.7)),
+    url("./bg1.jpg") center/cover no-repeat;
+  overflow:hidden;
+  cursor:none;
+}
+
+/* glitter cursor */
+.glitter{
+  position:fixed;
+  width:12px;
+  height:12px;
+  background:radial-gradient(circle, #fff 20%, #ff69b4 60%, transparent 70%);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:100000;
+  animation:fade 1.2s forwards;
+}
+@keyframes fade{to{opacity:0;transform:scale(2)}}
+
+/* main card */
+.card{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  background:rgba(255,255,255,.25);
+  backdrop-filter:blur(12px);
+  text-align:center;
+  z-index:1;
+}
+
+h1{
+  color:#fff;
+  font-size:2.7rem;
+  text-shadow:0 0 25px #ff004c;
+}
+
+.buttons{
+  margin-top:30px;
+  display:flex;
+  gap:30px;
+}
+
+button{
+  padding:14px 35px;
+  border:none;
+  border-radius:50px;
+  font-size:1.2rem;
+  cursor:pointer;
+}
+
+#yes{background:linear-gradient(45deg,#ff0844,#ffb199);color:white}
+#no{background:white;color:#ff0844}
+
+/* envelope screen */
+.envelope-screen{
+  position:fixed;
+  inset:0;
+  display:none;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:rgba(255,120,150,.95);
+  color:white;
+  z-index:9999;
+}
+
+.envelope{
+  font-size:90px;
+  cursor:pointer;
+  animation:bounce 1.5s infinite;
+}
+@keyframes bounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-15px)}
+}
+
+/* letter popup */
+.letter-popup{
+  position:fixed;
+  inset:0;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  background:rgba(0,0,0,.6);
+  z-index:10000;
+}
+
+.letter{
+  background:white;
+  color:#ff0844;
+  max-width:520px;
+  padding:30px;
+  border-radius:20px;
+  text-align:left;
+  animation:pop .4s ease;
+}
+@keyframes pop{
+  from{transform:scale(.7);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.letter button{
+  margin-top:20px;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:linear-gradient(45deg,#ff0844,#ffb199);
+  color:white;
+  cursor:pointer;
+}
+
+/* celebration */
+.celebration{
+  position:fixed;
+  inset:0;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  padding:40px;
+  overflow:auto;
+  background:radial-gradient(circle,#ff5f6d,#ffc371);
+  z-index:2;
+}
+
+h2{color:white;font-size:3rem}
+
+/* heart meter */
+.meter{
+  width:300px;height:20px;
+  background:rgba(255,255,255,.3);
+  border-radius:20px;
+  margin:20px 0;
+}
+.fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#ff0844,#ffb199);
+  border-radius:20px;
+}
+
+/* love notes */
+.notes{
+  display:flex;
+  gap:15px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.note{
+  width:120px;height:120px;
+  background:rgba(255,255,255,.3);
+  border-radius:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  color:white;
+}
+.note.revealed{background:white;color:#ff0844}
+
+/* promises */
+.promises{
+  margin-top:30px;
+  background:rgba(255,255,255,.3);
+  padding:20px;
+  border-radius:20px;
+  color:white;
+}
+.promises label{display:block;margin:8px}
+
+/* stars */
+canvas{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="C:\Users\SAI SRUJAN\Downloads\Gehra Hua (PenduJatt.Com.Se).mp3" type="audio/mpeg">
+</audio>
+<canvas id="stars"></canvas>
+
+<!-- CARD -->
+<div class="card" id="card">
+  <h1>Tamanna 💖<br>Will you be my Valentine?</h1>
+  <div class="buttons">
+    <button id="yes">Yes 💞</button>
+    <button id="no">No 🙈</button>
+  </div>
+</div>
+
+<!-- ENVELOPE -->
+<div class="envelope-screen" id="envelopeScreen">
+  <div class="envelope" id="envelope">💌</div>
+  <p>Click the envelope</p>
+</div>
+
+<!-- LETTER -->
+<div class="letter-popup" id="letterPopup">
+  <div class="letter">
+    <h3>My Love 💖</h3>
+    <p>
+      <!-- ✍️ WRITE YOUR LETTER HERE -->
+      You are the love of my life,
+my everything wrapped into one heartbeat.
+Every breath I take somehow whispers your name,
+every dream I dream begins and ends with you.
+
+This Valentine’s—our <b>very first—</b>
+I want to celebrate you in the purest way I know,
+not because love needs a date,
+but because my heart wants an excuse
+to show you how deeply it belongs to you.
+
+I love you through all the ordinary days,
+through mornings, nights, silence, and chaos.
+But today, I choose to pause—
+to hold your face in my hands
+and remind you how precious you are to me.
+
+My baby, I see a future with you so clearly—
+us choosing each other every single day,
+building the life we dream of,
+chasing our goals hand in hand,
+turning love into a home.
+
+<b>I want to marry you</b>,
+to grow old with you,
+to laugh louder, love harder,
+and yes—make a dozen little pieces of us,
+raised in warmth, madness, and endless love.
+
+Forever isn’t long enough with you.
+You are my now, my always, <b><i>my everything</i></b>.
+
+With all my heart,
+your cutie pie,
+<i>Sai 🤍✨</i>
+    </p>
+    <button id="continueBtn">Continue 💕</button>
+  </div>
+</div>
+
+<!-- CELEBRATION -->
+<div class="celebration" id="celebration">
+  <h2>Happy Valentine’s Day 💕</h2>
+
+  <div class="meter"><div class="fill" id="fill"></div></div>
+
+  <div class="notes" id="notes"></div>
+
+  <div class="promises">
+    <strong>My promises 💍</strong>
+    <label><input type="checkbox"> Choose you always</label>
+    <label><input type="checkbox"> Protect your heart</label>
+    <label><input type="checkbox"> Annoy you daily</label>
+    <label><input type="checkbox"> Grow old with you</label>
+    <label><input type="checkbox" checked disabled> Love you endlessly</label>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+
+const yes=document.getElementById("yes");
+const no=document.getElementById("no");
+const card=document.getElementById("card");
+const envelopeScreen=document.getElementById("envelopeScreen");
+const envelope=document.getElementById("envelope");
+const letterPopup=document.getElementById("letterPopup");
+const continueBtn=document.getElementById("continueBtn");
+const celebration=document.getElementById("celebration");
+const music=document.getElementById("music");
+const fill=document.getElementById("fill");
+
+let love=0, ys=1, ns=1;
+
+/* no button logic */
+no.onclick=()=>{
+  ns-=.15; ys+=.15;
+  if(ns<.3) no.style.display="none";
+  no.style.transform=`scale(${ns})`;
+  yes.style.transform=`scale(${ys})`;
+};
+
+/* yes → envelope */
+yes.onclick=()=>{
+  card.style.display="none";
+  envelopeScreen.style.display="flex";
+  music.play().catch(()=>{});
+};
+
+/* envelope → letter */
+envelope.onclick=()=>{
+  letterPopup.style.display="flex";
+};
+
+/* continue → celebration */
+continueBtn.onclick=()=>{
+  letterPopup.style.display="none";
+  envelopeScreen.style.display="none";
+  celebration.style.display="flex";
+  startStars();
+};
+
+/* love notes */
+const texts=["Your smile","Your voice","Your care","Your laugh","You feel like home","You are my peace"];
+const notes=document.getElementById("notes");
+texts.forEach(t=>{
+  const d=document.createElement("div");
+  d.className="note";
+  d.textContent="💌";
+  d.onclick=()=>{
+    if(!d.classList.contains("revealed")){
+      d.classList.add("revealed");
+      d.textContent=t;
+      love+=15;
+      fill.style.width=Math.min(love,100)+"%";
+    }
+  };
+  notes.appendChild(d);
+});
+
+/* glitter */
+document.addEventListener("mousemove",e=>{
+  const g=document.createElement("div");
+  g.className="glitter";
+  g.style.left=e.clientX+"px";
+  g.style.top=e.clientY+"px";
+  document.body.appendChild(g);
+  setTimeout(()=>g.remove(),1000);
+});
+
+/* stars */
+function startStars(){
+  const c=document.getElementById("stars"),ctx=c.getContext("2d");
+  c.width=innerWidth;c.height=innerHeight;
+  const pts=[...Array(80)].map(()=>({x:Math.random()*c.width,y:Math.random()*c.height}));
+  function draw(){
+    ctx.clearRect(0,0,c.width,c.height);
+    ctx.fillStyle="white";
+    pts.forEach(p=>{
+      ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill();
+      p.y+=.3;if(p.y>c.height)p.y=0;
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+});
+</script>
+
+</body>
+</html>
